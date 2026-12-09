@@ -7,44 +7,50 @@
 PC installed with SCILAB. 
 
 # PROGRAM: 
-clear;
-close;
+        clc ; 
+        close ; 
+        M=input('Enter the Odd Filter Length ='); 
+        Wc=input('Enter the Digital Cut off frequency ='); 
+        alpha= (M -1)/2 // Center Value 
+        for n = 1:M 
+        if (n ==alpha+1) 
+        hd(n) = Wc/ %pi ; 
+        else 
+        hd(n) = sin(Wc *((n -1)-alpha)) /(((n -1)-alpha)*%pi); 
+        end 
+        end 
+        // Rectangular Window 
+        for n = 1:M 
+        W(n) = 1; 
+        end 
+        //Windowing filter coefficients 
+        h = hd.*W; 
+        disp(h,'Filter Coefficients are') 
+        [hzm,fr]= frmag (h,256) ; 
+        subplot(2 ,1 ,1) 
+        plot(2*fr, hzm) 
+        xlabel( ' Normalized Digital Frequency w'); 
+        ylabel( 'Magnitude '); 
+        title( ' Frequency Response of  FIR LPF using Rectangular Window ') 
+        hzm_dB = 20* log10 (hzm); 
+        subplot (2 ,1 ,2); 
+        plot(2*fr , hzm_dB); 
+        xlabel( ' Normalized Digital Frequency W' ); 
+        ylabel( 'Magnitude in dB'); 
+        title('Frequency Response of FIR LPF using Rectangular Window');
 
-N = 21;               
-wc = %pi / 2;         
-alpha = (N - 1) / 2;  
+# CALCULATION:
+<img width="935" height="1600" alt="b0366a2c-a044-4b32-b554-d3be218f6a4b" src="https://github.com/user-attachments/assets/ad9e6616-c344-4aca-b209-d1d058c32aee" />
+<img width="899" height="1599" alt="b0aa2614-a80a-4136-982b-6ba48b8ed197" src="https://github.com/user-attachments/assets/8d575c75-b5de-4d75-b194-906cbdebd9f3" />
 
-hd = zeros(1, N);
-for n = 0 : N-1
-    if n == alpha then
-        hd(n+1) = wc / %pi;
-    else
-        hd(n+1) = sin(wc * (n - alpha)) / (%pi * (n - alpha));
-    end
-end
+<img width="899" height="1599" alt="52217520-9ac7-408c-9ccc-3c83597de055" src="https://github.com/user-attachments/assets/1bb6feb6-b744-436d-9d35-0d37dba96b2e" />
+<img width="899" height="1599" alt="824d326e-035b-4e37-b3c3-62475480d0e7" src="https://github.com/user-attachments/assets/66323c5f-7dfa-40d4-91cd-b729e8d8290c" />
 
-w = ones(1, N);      
 
-h = hd .* w;         
 
-[H, w_freq] = frmag(h, 256); 
-
-figure;
-subplot(2, 1, 1);
-plot2d3(0:N-1, h);          
-plot(0:N-1, h, 'ro');       
-xtitle('Impulse Response', 'n', 'h(n)');
-xgrid(1);
-
-subplot(2, 1, 2);
-H_dB = 20 * log10(H);       
-plot(w_freq, H_dB);
-xtitle('Magnitude Response', 'Normalized Frequency', 'Magnitude (dB)');
-xgrid(1);
 
 # OUTPUT: 
-<img width="1917" height="887" alt="image" src="https://github.com/user-attachments/assets/563dd910-4329-40c0-9e1c-f67b93225ad4" />
-
+<img width="899" height="1599" alt="707381d0-100a-4c4b-a0d9-8e2ebcfb208a" src="https://github.com/user-attachments/assets/df45decf-4038-457a-b737-a1f663514da1" />
 
 # RESULT: 
 
